@@ -1,106 +1,35 @@
-# Hostel Management System
+# Hostel Management System - Backend
 
-A comprehensive hostel management system built with Next.js frontend and Express.js backend, using Supabase for authentication and database management.
+This is the backend API for the Hostel Management System.
 
-## Project Structure
+## Setup
 
-```
-hostel-management-system/
-├── frontend/                 # Next.js React application
-│   ├── src/
-│   │   ├── app/             # Next.js app router pages
-│   │   ├── components/      # React components
-│   │   ├── contexts/        # React contexts
-│   │   ├── hooks/           # Custom hooks
-│   │   └── lib/             # Utility functions
-│   ├── public/              # Static assets
-│   ├── package.json
-│   └── README.md
-├── backend/                 # Express.js API server
-│   ├── supabase-schema.sql  # Database schema
-│   ├── index.js            # Main server file
-│   ├── package.json
-│   └── README.md
-└── README.md               # This file
-```
-
-## Quick Start
-
-### Frontend Setup
-
-1. Navigate to frontend directory:
-```bash
-cd frontend
-```
-
-2. Install dependencies:
+1. Install dependencies:
 ```bash
 npm install
 ```
 
-3. Create `.env.local` file with Supabase credentials
+2. Create a `.env` file with the following variables:
+```
+SUPABASE_URL=your_supabase_url_here
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
+PORT=5000
+```
 
-4. Run development server:
+3. Run the development server:
 ```bash
 npm run dev
 ```
 
-### Backend Setup
+## API Endpoints
 
-1. Navigate to backend directory:
-```bash
-cd backend
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Create `.env` file with Supabase credentials
-
-4. Run development server:
-```bash
-npm run dev
-```
-
-## Features
-
-- **Multi-role Authentication**: Student, Admin, Warden, Accountant, Maintenance Staff, Visitor
-- **Student Management**: Applications, room assignments, payments
-- **Room Management**: Availability, maintenance, assignments
-- **Payment System**: Fee tracking, payment history
-- **Complaint System**: Issue reporting and tracking
-- **Notification System**: Real-time updates
-- **Reports & Analytics**: Comprehensive reporting
-
-## Tech Stack
-
-### Frontend
-- Next.js 15
-- React 18
-- TypeScript
-- Tailwind CSS
-- Supabase Auth
-- Recharts
-
-### Backend
-- Express.js
-- Supabase (PostgreSQL)
-- Node.js
-- CORS enabled
+- `GET /api/health` - Health check
+- `GET /api/students` - Get all students
+- `GET /api/rooms` - Get all rooms
+- `GET /api/applications` - Get all applications
+- `GET /api/payments` - Get all payments
+- `GET /api/complaints` - Get all complaints
 
 ## Database
 
-The database schema is defined in `backend/supabase-schema.sql`. Import this into your Supabase project.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## License
-
-MIT License
+The database schema is defined in `supabase-schema.sql`. Make sure to run this in your Supabase SQL editor.
